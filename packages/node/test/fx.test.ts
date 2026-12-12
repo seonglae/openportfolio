@@ -42,6 +42,28 @@ describe("converting a book to one currency", () => {
     expect(rateFor(rates, "JPY")).toBeNull();
   });
 
+  it("asks the fallback source once when the default one fails", async () => {
+    const calls: string[] = [];
+    const impl = (async (url: string) => {
+      calls.push(url);
+      if (calls.length === 1) throw new Error("network down");
+      return { ok: true, status: 200, json: async () => ({ rates: { USD: 1.25 } }) };
+    }) as unknown as typeof fetch;
+    const rates = await fetchFxRates("GBP", ["USD"], { fetchImpl: impl });
+    expect(rates.get("USD")).toBeCloseTo(0.8, 10);
+    expect(calls).toHaveLength(2);
+    expect(calls[0]).toContain("api.frankfurter.dev");
+    expect(calls[1]).toContain("allratestoday.com/api/compat/frankfurter/latest?base=GBP");
+  });
+
+  it("uses an explicit baseUrl alone", async () => {
+    const { impl, calls } = stubFetch({}, false);
+    await expect(fetchFxRates("GBP", ["USD"], { fetchImpl: impl, baseUrl: "https://fx.example" })).rejects.toThrow(
+      /fx 500/,
+    );
+    expect(calls).toHaveLength(1);
+  });
+
   it("raises the status when the source is down", async () => {
     const { impl } = stubFetch({}, false);
     await expect(fetchFxRates("GBP", ["USD"], { fetchImpl: impl })).rejects.toThrow(/fx 500/);

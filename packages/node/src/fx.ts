@@ -10,6 +10,9 @@
 // than being restated at today's.
 
 const DEFAULT_BASE_URL = "https://api.frankfurter.dev/v1";
+// Same Frankfurter response shape and ECB reference set, keyless. Asked only when
+// the default source fails, so one outage does not stop the whole sync.
+const FALLBACK_BASE_URL = "https://allratestoday.com/api/compat/frankfurter";
 const DEFAULT_TIMEOUT_MS = 10_000;
 const IDENTITY_RATE = 1;
 
@@ -39,12 +42,25 @@ export async function fetchFxRates(
   }
   if (wanted.length === 0) return out;
 
-  const baseUrl = opts.baseUrl ?? DEFAULT_BASE_URL;
+  // An explicit baseUrl is used alone; the default source gets one fallback.
+  const baseUrls = opts.baseUrl ? [opts.baseUrl] : [DEFAULT_BASE_URL, FALLBACK_BASE_URL];
   const doFetch = opts.fetchImpl ?? fetch;
-  const url = `${baseUrl}/latest?base=${encodeURIComponent(base)}&symbols=${encodeURIComponent(wanted.join(","))}`;
-  const res = await doFetch(url, { signal: AbortSignal.timeout(opts.timeoutMs ?? DEFAULT_TIMEOUT_MS) });
-  if (!res.ok) throw new Error(`fx ${res.status} for ${base}`);
-  const body = (await res.json()) as FrankfurterResponse;
+  const query = `latest?base=${encodeURIComponent(base)}&symbols=${encodeURIComponent(wanted.join(","))}`;
+  let body: FrankfurterResponse | undefined;
+  let lastError: unknown;
+  for (const baseUrl of baseUrls) {
+    try {
+      const res = await doFetch(`${baseUrl}/${query}`, {
+        signal: AbortSignal.timeout(opts.timeoutMs ?? DEFAULT_TIMEOUT_MS),
+      });
+      if (!res.ok) throw new Error(`fx ${res.status} for ${base}`);
+      body = (await res.json()) as FrankfurterResponse;
+      break;
+    } catch (err) {
+      lastError = err;
+    }
+  }
+  if (!body) throw lastError;
   const rates = body.rates ?? {};
 
   for (const currency of wanted) {
