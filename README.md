@@ -332,6 +332,9 @@ python3 site/build-docs.py
 Conventions, the tenant invariant in full, and notes for agent CLIs working in this repo are in
 [AGENTS.md](AGENTS.md).
 
+The static site's separate backend, first-party visit analytics, environment variables,
+and browser owner opt-out are documented in [site/README.md](site/README.md#visit-analytics).
+
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE).

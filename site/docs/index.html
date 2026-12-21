@@ -133,7 +133,7 @@
             </p>
           </div>
 
-          <h2>The pieces</h2>
+          <h2 id="the-pieces">The pieces</h2>
           <table>
             <thead>
               <tr>
@@ -180,7 +180,7 @@
             </tbody>
           </table>
 
-          <h2>How a number gets on the page</h2>
+          <h2 id="how-a-number-gets-on-the-page">How a number gets on the page</h2>
           <ol>
             <li>An account is linked with <code>accounts:link</code>, naming the venue that serves it.</li>
             <li>The sync worker asks that venue's adapter for balances.</li>
@@ -193,7 +193,7 @@
             <li>One <code>netWorthSnapshots</code> row is written, and the mutation appends to the audit log.</li>
           </ol>
 
-          <h2>What is deliberately absent</h2>
+          <h2 id="what-is-deliberately-absent">What is deliberately absent</h2>
           <ul>
             <li>
               <strong>No provider API key.</strong> Model calls go to an agent CLI you are already signed in to. See
@@ -235,5 +235,6 @@
       })();
     </script>
     <script src="/assets/copy.js" defer></script>
+    <script type="module" src="/telemetry.js" data-telemetry-page="/docs/"></script>
   </body>
 </html>

@@ -126,7 +126,7 @@
             indistinguishable from the outside, and from the inside too.
           </p>
 
-          <h2>Registering a call</h2>
+          <h2 id="registering-a-call">Registering a call</h2>
           <p>Three things are required before the fact, and none of them can be added afterwards.</p>
           <table>
             <thead>
@@ -154,7 +154,7 @@
             </tbody>
           </table>
 
-          <h2>Settlement</h2>
+          <h2 id="settlement">Settlement</h2>
           <p>
             A parseable comparison still needs a preregistered <code>resolutionTarget</code>: provider-qualified asset
             identity, symbol, asset class, source venue and currency. The Yahoo equity/ETF path uses
@@ -176,7 +176,7 @@
             ones. The legacy internal cron reports queue counts but never infers outcomes from balance rows.
           </p>
 
-          <h2>The score</h2>
+          <h2 id="the-score">The score</h2>
           <p>Brier is the mean squared error of the probabilities you gave:</p>
           <div class="code">
             <button class="copy" type="button" aria-label="Copy code to clipboard">
@@ -210,7 +210,7 @@
             </tbody>
           </table>
 
-          <h2>Reading the reliability diagram</h2>
+          <h2 id="reading-the-reliability-diagram">Reading the reliability diagram</h2>
           <p>
             A mean Brier alone hides the direction you are wrong in. The diagram buckets calls by what you said and
             shows what actually happened in each bucket, as two overlaid bars. The gap between them is the entire point.
@@ -259,5 +259,6 @@
       })();
     </script>
     <script src="/assets/copy.js" defer></script>
+    <script type="module" src="/telemetry.js" data-telemetry-page="/docs/forecasts.html"></script>
   </body>
 </html>

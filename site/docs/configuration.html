@@ -124,7 +124,7 @@
             the deployment does not read <code>.env.local</code>.
           </p>
 
-          <h2>Required</h2>
+          <h2 id="required">Required</h2>
           <table>
             <thead>
               <tr>
@@ -151,7 +151,7 @@
             </tbody>
           </table>
 
-          <h2>Tenancy</h2>
+          <h2 id="tenancy">Tenancy</h2>
           <table>
             <thead>
               <tr>
@@ -191,7 +191,7 @@
             </tbody>
           </table>
 
-          <h2>Venues</h2>
+          <h2 id="venues">Venues</h2>
           <table>
             <thead>
               <tr>
@@ -214,7 +214,7 @@
             </tbody>
           </table>
 
-          <h2>Notifications</h2>
+          <h2 id="notifications">Notifications</h2>
           <p>
             Optional. With both set, the sync worker sends a message when it settles calls, saying what was said, what
             happened and the Brier score, and the agent worker sends one when a deferred decision passes its trigger
@@ -284,5 +284,6 @@
       })();
     </script>
     <script src="/assets/copy.js" defer></script>
+    <script type="module" src="/telemetry.js" data-telemetry-page="/docs/configuration.html"></script>
   </body>
 </html>

@@ -1,6 +1,7 @@
 packages:
   - "packages/*"
   - "browser"
+  - "site"
 
 # Convex and Vite both shell out to esbuild's platform binary, which only exists
 # after its postinstall runs.

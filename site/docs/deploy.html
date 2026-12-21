@@ -132,7 +132,7 @@
             >
           </p>
 
-          <h2>What the button does</h2>
+          <h2 id="what-the-button-does">What the button does</h2>
           <p>In order, that flow:</p>
           <ol>
             <li>clones this repository into your own GitHub, GitLab or Bitbucket account</li>
@@ -148,7 +148,7 @@
             make one first. And sign-in needs no key, because it runs inside the deployment that was just created.
           </p>
 
-          <h3>What the build runs</h3>
+          <h3 id="what-the-build-runs">What the build runs</h3>
           <div class="code">
             <button class="copy" type="button" aria-label="Copy code to clipboard">
               <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true">
@@ -172,7 +172,7 @@
             <code>VITE_CONVEX_URL</code> you set on the project.
           </p>
 
-          <h3>Sign-in, with nothing to sign up for</h3>
+          <h3 id="sign-in-with-nothing-to-sign-up-for">Sign-in, with nothing to sign up for</h3>
           <p>
             A deployed book is private, and the thing that makes it private ships with it. Authentication is
             <a href="https://labs.convex.dev/auth">Convex Auth</a> with a password provider: your deployment mints and
@@ -190,7 +190,7 @@
             party back in the path for a deployment with one user who already controls the machine.
           </p>
 
-          <h2>Then one command, on the Convex side</h2>
+          <h2 id="then-one-command-on-the-convex-side">Then one command, on the Convex side</h2>
           <p>Generate the deployment's signing keys and create the first book. The first sign-up owns it:</p>
           <div class="code">
             <button class="copy" type="button" aria-label="Copy code to clipboard">
@@ -226,7 +226,7 @@
             <code>vercel.json</code>. A page showing a net worth should not be embeddable in someone else's frame.
           </p>
 
-          <h2>What one click cannot cover</h2>
+          <h2 id="what-one-click-cannot-cover">What one click cannot cover</h2>
           <p>
             <code>sync-worker.mts</code> reads your accounts through the venue adapters, and
             <code>agent-worker.mts</code> dispatches model work to an agent CLI you are already signed in to. There is
@@ -239,7 +239,7 @@
             at the same deployment when you want the accounts to refresh themselves.
           </p>
 
-          <h2>Why there is no Cloudflare button</h2>
+          <h2 id="why-there-is-no-cloudflare-button">Why there is no Cloudflare button</h2>
           <p>
             Cloudflare's deploy button supports Workers applications only, and its monorepo mode requires the
             application to be fully isolated inside its subdirectory, dependencies included.
@@ -275,5 +275,6 @@
       })();
     </script>
     <script src="/assets/copy.js" defer></script>
+    <script type="module" src="/telemetry.js" data-telemetry-page="/docs/deploy.html"></script>
   </body>
 </html>

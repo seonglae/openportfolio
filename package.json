@@ -20,7 +20,8 @@
     "site:demo": "pnpm --filter openportfolio-browser build:demo && rm -rf site/demo && cp -R browser/dist-demo site/demo",
     "site:docs": "python3 site/build-docs.py && prettier --write 'site/docs/*.html' 'site/*.html' --log-level warn",
     "site:build": "pnpm site:css && pnpm site:docs && pnpm site:demo",
-    "site:deploy": "pnpm site:build && wrangler pages deploy site --project-name=openportfolio --branch=main --commit-dirty=true",
+    "site:stage": "rm -rf site/dist && mkdir -p site/dist && cp -R site/index.html site/docs site/assets site/demo site/telemetry.js site/telemetry-core.js site/favicon.ico site/favicon.svg site/apple-touch-icon.png site/icon-192.png site/icon-512.png site/og.png site/robots.txt site/sitemap.xml site/site.webmanifest site/dist/",
+    "site:deploy": "pnpm site:build && pnpm site:stage && cd site && wrangler pages deploy dist --project-name=openportfolio --branch=main --commit-dirty=true",
     "site:css": "pnpm --filter openportfolio-browser exec vite build --config vite.site.config.ts"
   },
   "repository": {

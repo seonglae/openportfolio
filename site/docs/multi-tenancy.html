@@ -124,14 +124,14 @@
             <strong>a caller never says which tenant it is</strong>.
           </p>
 
-          <h2>Where the tenant comes from</h2>
+          <h2 id="where-the-tenant-comes-from">Where the tenant comes from</h2>
           <p>
             <code>tenantId</code> is derived from the caller's membership rows, or from the service key's own row. There
             is no argument a client can set to reach another book. The public API accepts <code>tenantSlug</code>, and
             only as a disambiguator for a caller who belongs to several tenants; membership is still what decides.
           </p>
 
-          <h2>Missing, not forbidden</h2>
+          <h2 id="missing-not-forbidden">Missing, not forbidden</h2>
           <div class="callout">
             <p>
               A document id belonging to another tenant reads as <strong>not found</strong>. Answering "forbidden" would
@@ -139,7 +139,7 @@
             </p>
           </div>
 
-          <h2>Indexes lead with the tenant</h2>
+          <h2 id="indexes-lead-with-the-tenant">Indexes lead with the tenant</h2>
           <p>
             Every index leads with <code>tenantId</code>, so a query that forgets the scope cannot use an index at all
             and fails loudly in review rather than quietly returning somebody else's rows.
@@ -150,7 +150,7 @@
             any client. A test asserts it scores each book against its own prices.
           </p>
 
-          <h2>Service keys</h2>
+          <h2 id="service-keys">Service keys</h2>
           <p>
             Workers and the MCP server have no browser session, so they present a key. The operator generates it locally
             and registers only its hash, which means the deployment never returns a secret and a leaked database does
@@ -198,5 +198,6 @@
       })();
     </script>
     <script src="/assets/copy.js" defer></script>
+    <script type="module" src="/telemetry.js" data-telemetry-page="/docs/multi-tenancy.html"></script>
   </body>
 </html>

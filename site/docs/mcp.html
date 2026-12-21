@@ -124,7 +124,7 @@
             call the day its horizon passes, noticing that a deferred decision came due three weeks ago.
           </p>
 
-          <h2>Why there is no API key</h2>
+          <h2 id="why-there-is-no-api-key">Why there is no API key</h2>
           <p>
             Metered inference is the wrong shape for that work. When each run bills per token, every autonomous check
             becomes a purchase, and a product that spends the operator's money unprompted has to ask first, or batch, or
@@ -142,7 +142,7 @@
             </p>
           </div>
 
-          <h2>The provider chain</h2>
+          <h2 id="the-provider-chain">The provider chain</h2>
           <div class="code">
             <button class="copy" type="button" aria-label="Copy code to clipboard">
               <svg class="i-copy" viewBox="0 0 24 24" aria-hidden="true">
@@ -162,7 +162,7 @@
             Adding one is an entry in the registry and a spawn shape.
           </p>
 
-          <h2>The MCP server</h2>
+          <h2 id="the-mcp-server">The MCP server</h2>
           <p>
             A stdio MCP server exposes 25 tools over exactly one tenant's book, so an agent CLI can read and write it
             directly rather than through a scraped UI. The service key is injected inline rather than passed on the
@@ -204,7 +204,7 @@
           </table>
           <p>There is no order tool, because there is no order function to expose.</p>
 
-          <h2>Skills</h2>
+          <h2 id="skills">Skills</h2>
           <p>
             The tools say what an agent can do to a book; they do not say what it should do first, which criterion form
             settles itself, or that a call it cannot establish is voided rather than guessed. That lives in
@@ -229,7 +229,7 @@
             is already installed is skipped unless you pass <code>--force</code>, in case you edited it.
           </p>
 
-          <h2>The same tools in a browser</h2>
+          <h2 id="the-same-tools-in-a-browser">The same tools in a browser</h2>
           <p>
             The stdio server is the right shape for a machine that runs unattended, and the wrong shape for someone who
             wants to see what an agent can do with a book before installing anything. Trying it today means cloning the
@@ -308,5 +308,6 @@
       })();
     </script>
     <script src="/assets/copy.js" defer></script>
+    <script type="module" src="/telemetry.js" data-telemetry-page="/docs/mcp.html"></script>
   </body>
 </html>

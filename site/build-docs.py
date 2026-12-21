@@ -180,6 +180,29 @@ def render_code(body: str) -> str:
     return CODE_BLOCK.sub(one, body)
 
 
+HEADING = re.compile(r'<h(?P<level>[23])(?P<attrs>[^>]*)>(?P<title>.*?)</h(?P=level)>', re.S)
+
+
+def render_headings(body: str) -> str:
+    # Section journeys need stable anchors, just as a reader's deep link does.
+    used = {"main", "theme", "hm"} | set(re.findall(r'\bid=["\']([^"\']+)["\']', body))
+
+    def one(match: re.Match[str]) -> str:
+        if re.search(r'\bid\s*=', match["attrs"]):
+            return match[0]
+        title = html.unescape(re.sub(r'<[^>]+>', '', match["title"]))
+        slug = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-') or "section"
+        anchor = slug
+        suffix = 2
+        while anchor in used:
+            anchor = f"{slug}-{suffix}"
+            suffix += 1
+        used.add(anchor)
+        return f'<h{match["level"]}{match["attrs"]} id="{anchor}">{match["title"]}</h{match["level"]}>'
+
+    return HEADING.sub(one, body)
+
+
 TEMPLATE = """<!doctype html>
 <html lang="en" data-theme="light">
   <head>
@@ -296,6 +319,7 @@ TEMPLATE = """<!doctype html>
       }})();
     </script>
     <script src="/assets/copy.js" defer></script>
+    <script type="module" src="/telemetry.js" data-telemetry-page="{telemetry_page}"></script>
   </body>
 </html>
 """
@@ -756,10 +780,11 @@ def main() -> None:
             title=title,
             description=description,
             url=SITE + url_for(slug),
+            telemetry_page="/docs/" if slug == "index.html" else "/docs/" + slug,
             site=SITE,
             mark=MARK,
             sidebar=sidebar(slug),
-            body=render_code(body.strip()),
+            body=render_headings(render_code(body.strip())),
         )
         (OUT / slug).write_text(html, encoding="utf-8")
         print("wrote docs/" + slug)
